@@ -2,4 +2,4 @@ Welcome to the ncrawler wiki!
 
 # Tutorials
 
-- Simple usage
+- [Simple crawler](../Simple-crawler)
