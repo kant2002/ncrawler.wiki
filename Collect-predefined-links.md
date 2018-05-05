@@ -1,4 +1,4 @@
-Let's create first step which will create 
+Let's create first step which will populate queue with the specific list of links
 
     class SeedLinksStep : IPipelineStep
     {
@@ -28,3 +28,31 @@ Let's create first step which will create
             }
         }
     }
+
+then modify `Program.cs`
+
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            NCrawlerModule.Setup();
+            Console.Out.WriteLine("Simple crawl demo");
+
+            using (var c = new Crawler(new Uri("https://ru.wikipedia.org/wiki/The_Offspring"),
+                new SeedLinksStep("https://ru.wikipedia.org/wiki/Evanescence", "https://ru.wikipedia.org/wiki/Clawfinger"),
+                new DumperStep()
+                )
+            {
+                // Custom step to visualize crawl
+                MaximumThreadCount = 2,
+                MaximumCrawlDepth = 10,
+                ExcludeFilter = Program.ExtensionsToSkip,
+            })
+            {
+                // Begin crawl
+                c.Crawl();
+            }
+        }
+    }
+
